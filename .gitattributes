@@ -1,0 +1,4 @@
+# keep shell scripts LF, otherwise Git Bash reports "command not found"
+*.sh text eol=lf
+*.md text eol=lf
+VERSION text eol=lf

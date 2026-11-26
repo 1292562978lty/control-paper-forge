@@ -1,0 +1,26 @@
+# 使用者运行时状态（每人本地不同，不该进仓库）
+state.md
+
+# 操作系统
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
+*~
+
+# 临时文件
+*.tmp
+*.bak
+*.log
+
+# 各类 agent 环境生成的缓存
+.agent/
+.claude/
+.codex/
+
+# 发版产物
+*.zip
