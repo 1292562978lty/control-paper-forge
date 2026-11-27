@@ -64,7 +64,7 @@ fi
 # ---------- 打 zip 包 ----------
 STAGE="$(mktemp -d)"
 mkdir -p "$STAGE/control-paper-forge/references"
-cp SKILL.md README.md LICENSE VERSION "$STAGE/control-paper-forge/"
+cp SKILL.md README.md README.en.md LICENSE VERSION "$STAGE/control-paper-forge/"
 cp references/*.md "$STAGE/control-paper-forge/references/"
 ZIP="$(pwd)/control-paper-forge-$TAG.zip"
 rm -f "$ZIP"

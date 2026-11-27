@@ -1,5 +1,7 @@
 # 🔨 control-paper-forge
 
+**简体中文 | [English](README.en.md)**
+
 **控制类论文的锻造台 —— 一套从真实改稿记录里蒸馏出来的论文写作标准，可以打包成 AI agent 的 skill 用。**
 
 ![version](https://img.shields.io/github/v/release/1292562978lty/control-paper-forge?label=version)
@@ -319,7 +321,8 @@ git clone https://github.com/obra/superpowers
 ```
 control-paper-forge/
 ├── SKILL.md                    入口：三条铁律 + 初始化 + 唤醒词 + 各环节提示词
-├── README.md
+├── README.md                   中文版（默认）
+├── README.en.md                英文版
 ├── references/
 │   ├── 00-origin.md             数据来源、覆盖边界、已知空白与冲突
 │   ├── 00-getting-started.md    没写过论文怎么起步
