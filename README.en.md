@@ -326,9 +326,9 @@ control-paper-forge/
 ├── references/
 │   ├── 00-origin.md             Sources, coverage boundary, known gaps and conflicts
 │   ├── 00-getting-started.md    How to begin if you've never written a paper
-│   ├── 01-paper-structure.md    Abstract / contributions / intro / section order / contribution positioning
+│   ├── 01-paper-structure.md    Abstract / contributions / intro / section order and paragraph placement / contribution positioning
 │   ├── 02-language.md           Anti-AI tone / terminology / plain speech / word vetoes / top-journal register
-│   ├── 03-math-rigor.md         Rigor standard / eight over-engineering patterns / notation / proof style
+│   ├── 03-math-rigor.md         Rigor standard / eight over-engineering patterns / equation flow / definition placement / proof style
 │   ├── 04-typesetting.md        Layout / font sizes / equations / tables / number formats / compile acceptance
 │   ├── 05-figures.md            3D plots / inset zoom / legends / color / human visibility
 │   ├── 06-simulation.md         Version regime / experiment design / metrics / theory-code consistency

@@ -326,9 +326,9 @@ control-paper-forge/
 ├── references/
 │   ├── 00-origin.md             数据来源、覆盖边界、已知空白与冲突
 │   ├── 00-getting-started.md    没写过论文怎么起步
-│   ├── 01-paper-structure.md    摘要 / 贡献段 / 引言 / 章节顺序 / 创新点定位
+│   ├── 01-paper-structure.md    摘要 / 贡献段 / 引言 / 章节顺序与段落归属 / 创新点定位
 │   ├── 02-language.md           反 AI 味 / 术语统一 / 说人话 / 逐词否决 / 顶刊文风
-│   ├── 03-math-rigor.md         严谨性尺度 / 八种矫枉过正 / 符号纪律 / 证明风格
+│   ├── 03-math-rigor.md         严谨性尺度 / 八种矫枉过正 / 符号与公式承接 / 定义落位 / 证明风格
 │   ├── 04-typesetting.md        版面 / 字号 / 公式 / 表格 / 数字格式 / 编译验收
 │   ├── 05-figures.md            3D 图 / 局部放大 / 图例 / 配色 / 人眼可见性
 │   ├── 06-simulation.md         版本制度 / 实验设计 / 指标口径 / 理论-代码一致性
