@@ -530,6 +530,84 @@ III. 方法层建模
 2. 引出这一节（这一节干什么）
 3. **不含公式、不含符号**
 
+"承接上一节、引出这一节"落到句子上，是**四类句子**的组合。下面是从两篇已定稿论文的四个主节开头拆出来的（篇幅 3–4 句、一段）。
+
+#### 14.3.1 四类句子
+
+| 句类 | 作用 | 典型开头 |
+|---|---|---|
+| **① 缺口句** | 上一节的结果为什么不够用 / 本节要解决的障碍是什么 | *The coupled HJI equation is generally difficult to solve analytically.* |
+| **② 动作句** | 本节要造什么 | *We use an ESN … to approximate the local costate.* / *This section constructs the contracted inner hull …* |
+| **③ 说明句** | 造出来的东西代表什么、解决什么 | *The resulting state cost represents both …* |
+| **④ 去向句** | 这个产物交给下一节干什么 | *… are then used in the robust HJI design.* |
+
+#### 14.3.2 四个真实样本
+
+**最短也最标准的（3 句，②③④齐备）**
+
+> This section constructs the contracted inner hull around the mission center and its local counterparts around the center estimates. ← ②
+> Residuals measure violations of the outer safety and inner task requirements. ← ③
+> Smooth upper approximations of these residuals are then used in the robust HJI design. ← ④
+
+**四句全齐的**
+
+> We incorporate the outer safety and inner task requirements into a local robust optimal game by combining their penalties with … ← ②
+> The resulting state cost represents both the motion relative to the leader references and violations of the nested hull requirements. ← ③
+> An augmented model describes how these quantities evolve under control inputs and disturbances, including … ← ③′
+> Each follower's HJI equation is then derived with the neighbors' policies treated as fixed … ← ④
+
+**① 起手的**
+
+> The coupled HJI equation (69) is generally difficult to solve analytically. ← ①
+> We use an ESN with fixed reservoir weights to approximate the local costate, represented here by … ← ②
+> CL supplies stored Hamiltonian data for adapting the output weights. ← ③
+
+**① 压进 ② 从句的**
+
+> **To construct** the inner task region **when only pinned followers receive** mission center information, we design a directed consensus protocol that enables … ← ①+②
+> The estimation uses a follower graph separate from the containment graph, with velocity feedforward accounting for … ← ③
+> The resulting estimates are used to construct the local inner hulls, **while** the estimation error bound relates these hulls to the task region … ← ④
+
+#### 14.3.3 六条可执行规则
+
+**① 顺序固定：缺口 → 动作 → 说明 → 去向**
+
+允许把 ① 压成 ② 的从句（*To construct X when only Y …*），但 **④ 不许省**。④ 是承上启下的实质：没有它，读者不知道这一节的产物有什么用、下一节为什么需要它。
+
+**② 每句只推进一件事，主语要具体**
+
+- 用 `We` / `This section` / `The resulting X` / `Residuals` 这类实主语
+- **禁用** `The preceding section` / `In this section, we will discuss` / `It is worth noting`
+- 一句里塞两个动作 → 拆开
+
+**③ 开头段不许出现编号公式和未定义的符号**
+
+（*introduced in (20)* 这类最小前向引用可以例外，但不建议学。）
+
+**④ 句数 3–4 句，一段**
+
+超过 4 句 → 要么该拆小节，要么在提前写本节正文。**开头段是地图，不是正文。**
+
+**⑤ 缺口句可选，去向句必需**
+
+- 上一节自然衔接、本节无额外障碍 → 直接从 ② 起手
+- 有实质障碍（方程解不出、信息不全、需要新模型）→ 必须先说，否则 ② 读起来像凭空插入
+
+**⑥ 名词必须跨节一致**
+
+开头段用到的术语，必须是前一节定义过的原词。**这是检验术语统一的第一道关口**——这里冒出个新说法，后面必然两套词并存。
+
+#### 14.3.4 验收：逐句过一遍
+
+对每个大节的第一段：
+
+1. 每一句属于四类中的哪一类？**归不进去就删**
+2. 缺口句在不在？不在的话，本节动作真不需要动机吗
+3. **去向句在不在？它点名的下一节，真的会用到这个产物吗**
+4. 有没有出现正文后面才定义的符号
+5. 名词是否与前一节完全一致
+
+
 ### 14.4 结构问题优先用"移动"解决，不用"重写"解决
 
 段落放错了位置 → **移过去**，不要重写。重写会引入新的不一致。
@@ -598,16 +676,129 @@ III. 方法层建模
 
 > **一个量第一次出现的位置，应该是"读者第一次需要理解它"的位置，不是"作者第一次能算出它"的位置。**
 
-节内推荐次序（与 14.2 一致，这里细化到段落）：
+节内次序与每个小节该装什么，见 14.12（Section 2 骨架）。一句话概括：**量的任务含义归问题描述，构造公式归信息模型**；判断先后时问"读者第一次需要理解它在哪个位置"。
+
+### 14.12 Section 2 的骨架：Preliminaries and Problem Formulation
+
+第二主节几乎固定是这个名字。**它的六个分点不是随手取的，是按"读者需要先知道什么"排的。**
+
+#### 14.12.1 推荐骨架
 
 ```
-A. 图论         → 边方向、谁能向谁发消息
-B. 单体模型     → 飞机状态、运动方程
-C. 问题描述     → 期望位置、跟踪误差（量的任务含义）
-D. 观测与通信   → 采样时刻开始讲接收过程、误差上界、构造公式
+A. Graph Theory          ← 必选，第一
+B. <系统模型>            ← 必选，第二
+C. Preliminaries         ← 可选，放 Definition / Lemma / 符号表
+D. Problem Formulation   ← 必选，压轴
 ```
 
-判断 A 和 B 的先后：**"谁向谁发消息"要先于"谁的状态怎么演化"**，因为消息通路决定了后面哪些量是可得的。
+**叫"推荐"不叫"固定"**：有些论文不需要独立的 Preliminaries（定义散在正文里），有些系统模型要拆成两节（单体模型 + 增广模型）。但**A → B → … → Problem Formulation** 这个大方向不动。
+
+#### 14.12.2 每个小节只装一类东西
+
+| 小节 | 只许放 |
+|---|---|
+| Graph Theory | 节点集、边权、Laplacian、有向/无向、结构平衡这类图性质 |
+| 系统模型 | 状态定义、运动方程、输入怎样进方程 |
+| Preliminaries | 后面要被 `\eqref` 或引用号**点名**的定义与引理 |
+| Problem Formulation | Problem 块，外加它直接需要的少量记号 |
+
+**跨类混装是最常见的臃肿来源**：图论里塞控制律、系统模型里塞问题陈述、Preliminaries 里塞不会被引用的引理。
+
+#### 14.12.3 小节标题用名词短语
+
+`Graph Theory` / `Quadrotor Model` / `Problem Formulation` —— 一律名词短语。
+
+**不要写** `Modeling of the System` + `Formulation of the Problem` 这种强行对称的动名词句式：为了标题好看而破坏简洁。
+
+#### 14.12.4 顺序的依据是依赖关系
+
+| 顺序 | 为什么 |
+|---|---|
+| Graph Theory 先于系统模型 | **"谁向谁发消息"决定了后面哪些量是可行的**，模型里能用的信息由拓扑决定 |
+| Preliminaries 在两者之后 | 定义与引理要用到图记号、状态记号 |
+| Problem Formulation 最后 | 它要用到前面所有小节里的量 |
+
+#### 14.12.5 两种已知写法
+
+| 写法 | 出处形态 | 小节 |
+|---|---|---|
+| 四分点 | 2.1 Graph Theory → 2.2 Quadrotor Model → 2.3 Preliminaries → 2.4 Problem Formulation | 有独立 Problem 块 |
+| 三分点 | A. Graph Theory → B. Quadrotor Model → C. Problem Formulation | Problem 陈述写在 C 节末尾的散文里 |
+
+两者都对。**差别只在 Problem 块是否独立成段，内容要素一个不少**（见 14.13）。
+
+---
+
+### 14.13 Problem 块：黑体标签 + 四段式
+
+#### 14.13.1 格式
+
+**用独立块，标签 `Problem:` 黑体加粗，后面紧跟正文，不另起标题、不编号、不居中。**
+
+```
+**Problem:** Consider …, where … . The objective is to design … such that:
+1). … ; 2). … ; 3). … .
+```
+
+或者 LaTeX 里写成 `\textbf{Problem:} Consider …`。
+
+**默认就用独立块**——审稿人翻到这一节，一眼能看见"这篇要干什么"。散文式只在篇幅紧张时退而使用（见 14.13.5）。
+
+#### 14.13.2 四段式
+
+```
+① Consider <系统构成>        ← 多少个什么对象、什么拓扑
+② where <各自受什么影响>     ← 每类对象面临的扰动 / 约束
+③ The objective is to design <要造什么> such that:
+④ 1). … 2). … 3). …         ← 编号能力清单
+```
+
+实例（可当模板）：
+
+> **Problem:** Consider a team of N follower quadrotors together with M virtual leaders over a signed directed graph, **where** each follower is subjected to unknown adversarial input. **The objective is to design** STM based distributed optimal control policy **such that:** 1). No information transmission during triggering intervals is required, the controller update, critic network weight update and triggering condition computation are performed only at current triggering instant; 2). each follower approaches its assigned hull as specified in Definition 2; 3). the saddle-point policies are characterized through the coupled discounted HJB equations, and the discounted bounded L2 gain condition is established for the ideal triggered implementation.
+
+注意 ④ 的每一条都**带着"在哪个意义上"**——不是"能收敛"，是"满足 Definition 2 意义下的收敛"；不是"有性能"，是"discounted bounded L2 意义上的性能"。
+
+#### 14.13.3 编号项必须各自对应一个可验证的性质
+
+| 类型 | 例 | 后面谁来兑现 |
+|---|---|---|
+| 机制性 | 触发间隔内不许传信息 | 机制设计那一节 |
+| 几何 / 任务性 | 每个 follower 进入指定 hull | 收敛性定理 |
+| 理论性 | 闭环满足 discounted bounded L2 | 性能界定理 |
+
+**判据：编号项里每一条都必须能指回一个前文的 Definition、一个后文的 Theorem，或者本节交代的一个机制。指不回去的，是描述，不是 objective —— 删。**
+
+配套上限：**3 条最好，最多 4 条**。超过 4 条说明要么在列实现细节，要么在把贡献段的内容抄了一遍。
+
+#### 14.13.4 前向引用要指到具体编号
+
+合法：
+
+> as specified in Definition 2
+
+不合法：
+
+> as defined above / in the previous section / according to the foregoing definition
+
+**"按前文定义"这种模糊指代一律改成具体编号。**
+
+#### 14.13.5 散文式（篇幅紧张时的退路）
+
+不独立成块，写在 Problem Formulation 节最后一段，句式改成：
+
+> The objective is to design <X> such that <主体> can first <甲>, **under the constraint that** <乙>, the <主体> are further driven into <丙>, and **eventually** <丁>.
+
+要点：**一个长句串起三到四个阶段，用 `under the constraint that` / `further` / `eventually` 标出先后与约束关系。不许并列罗列。**
+
+#### 14.13.6 两种写法都要过同一道验收
+
+不管用独立块还是散文，四段式的内容要素一个不能少：
+
+- [ ] 系统构成说清了（对象数、拓扑）
+- [ ] 每类对象受什么影响说清了
+- [ ] 要设计什么说清了
+- [ ] 能力清单的每一条都能指回某个 Definition / Theorem / 机制
 
 ---
 
