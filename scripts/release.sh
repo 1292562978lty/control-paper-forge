@@ -44,8 +44,13 @@ echo "→ 版本：$VER（tag: $TAG）"
 # VERSION 变了就一起提交，别让 tag 落在未提交的状态上
 if [ -n "$(git status --porcelain VERSION)" ]; then
   git add VERSION
-  git commit -q -m "Bump version to $VER"
-  echo "Updated VERSION to $VER"
+  # 行尾规范化后可能没有实际改动，commit 会返回非零，不能因此中断发版
+  if git diff --cached --quiet; then
+    echo "· VERSION 内容未变，跳过提交"
+  else
+    git commit -q -m "Bump version to $VER"
+    echo "Updated VERSION to $VER"
+  fi
 fi
 TAG_EXISTS=0
 if git rev-parse "$TAG" >/dev/null 2>&1; then
