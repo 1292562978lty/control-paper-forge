@@ -319,7 +319,7 @@ This one differs in three ways:
 
 ```
 control-paper-forge/
-├── SKILL.md                    Entry: three hard rules + setup + trigger table + stage openers
+├── SKILL.md                    Entry: four hard rules + setup + trigger table + stage openers
 ├── README.md                   Chinese README (default)
 ├── README.en.md                English README (this file)
 ├── VERSION
@@ -340,7 +340,7 @@ control-paper-forge/
 └── scripts/                    Maintainer-only (release tooling); users can ignore it
 ```
 
-**About 420,000 characters, every rule carrying its original quotation or measured metric.**
+**About 420,000 characters, every rule carrying its original quotation or measured metric. Each rule lives in exactly one place; other spots cross-reference it.**
 
 ---
 

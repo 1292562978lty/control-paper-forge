@@ -320,7 +320,7 @@ git clone https://github.com/obra/superpowers
 
 ```
 control-paper-forge/
-├── SKILL.md                    入口：三条铁律 + 初始化 + 唤醒词 + 各环节提示词
+├── SKILL.md                    入口：四条铁律 + 初始化 + 唤醒词 + 各环节提示词
 ├── README.md                   中文版（默认）
 ├── README.en.md                英文版
 ├── references/
@@ -340,7 +340,7 @@ control-paper-forge/
 └── scripts/                    维护者用（发版），使用者不用管
 ```
 
-**约 42 万字符，全部带原话引证或实测指标。**
+**约 42 万字符，全部带原话引证或实测指标。每条规则只有一个出处，其余位置一律交叉引用。**
 
 ## ✅ 适用与不适用
 

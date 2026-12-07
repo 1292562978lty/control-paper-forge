@@ -7,7 +7,7 @@ description: Write, revise, and review control-engineering papers against a fixe
 
 > 控制类论文锻造台。规则正文中文，术语保留英文原文。
 
-## 三条铁律
+## 四条铁律
 
 **① 不要自己往下走**
 流程是环节化的。只有用户说出某个环节的唤醒词，才进入那个环节。做完就停，不要顺推。用户要改一句摘要，就只改那一句。
@@ -17,6 +17,9 @@ description: Write, revise, and review control-engineering papers against a fixe
 
 **③ 记不住就承认**
 规则没覆盖的情形，回到三条最高判据自己推；推不出来就问。**不要编一套规则补上。**
+
+**④ 一条规则只有一个出处**
+要加/改规则前，先查 `references/00-origin.md` 的「规则的唯一出处」表。已有该主题 → **改那一条**；没有 → 新建并更新那张表。**不许在另一处再写一遍同样的规则。**
 
 ## 三条最高判据
 

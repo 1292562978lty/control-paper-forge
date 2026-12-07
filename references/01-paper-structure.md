@@ -9,12 +9,13 @@
 5. [Introduction](#5-introduction)
 6. [文献综述](#6-文献综述)
 7. [每节开头的三句话](#7-每节开头的三句话)
-8. [Section 引入段的写法](#8-section-引入段的写法)
+8. [承接与过渡：段落之间怎么接](#8-承接与过渡段落之间怎么接)（含四类句子、六条规则、去模板化）
 9. [创新点定位与"能被实验看见"](#9-创新点定位与能被实验看见)
 10. [理论陈述的三分类](#10-理论陈述的三分类)
 11. [结论 Conclusion](#11-结论-conclusion)
 12. [篇幅](#12-篇幅)
 13. [删与降级的真实案例](#13-删与降级的真实案例)
+14. [章节顺序：不许提前上场](#14-章节顺序不许提前上场)（含 14.11 段落归属 · 14.12 Section 2 骨架 · 14.13 Problem 块 · 14.14 叙推分离与设计节递进 · 14.15 层级与仿真指标归位 · 14.17 删实现细节 · 14.18 连续-离散交待）
 
 ---
 
@@ -26,20 +27,14 @@
 
 ### 1.2 最小充分性两问
 
-> "新增或保留任何 Assumption、Definition、Lemma、Theorem、Corollary、Remark、界或不等式前，Agent 必须先回答两个问题：
-> 1. 后续哪一处 `\eqref` 或 `\cite` 会引用它？
-> 2. 如果删掉它，哪个控制结论会失去支撑？
->
-> **两个问题都答不出来，该内容不得进入正文。**"
+**任何 Assumption / Definition / Lemma / Theorem / Remark / 界 / 不等式进正文前，先答两问：**
 
-补充细则：
-> "若内容确实有澄清价值但不承载后续引用，应压缩为正文一句话或一个 Remark，**不得独立成引理并附证明**。"
+1. 后续哪一处 `\eqref` 或 `\cite` 会引用它？
+2. 删掉它，哪个控制结论会失去支撑？
 
-四条具体判定：
-> "- 只被自身证明使用、不被后文引用的中间界，不给编号公式，写成行内或直接省略。
-> - 只说明'某函数光滑''某矩阵非奇异''某集合非空'这类基础性质，合入引出它的一句话，不单列引理。
-> - 已被一般结论覆盖的特例、可由主要界直接取范数或取极限得到的推论，不重复陈述。
-> - 同一事实在多个章节反复解释时，只保留一个主要位置，其余改为交叉引用。"
+**两问答不出来，就不许进正文。**
+
+> 完整版（含四条具体判定与例外条款）见 **`03-math-rigor.md` §2**。本节只留判据本身，避免两处说法分叉。
 
 ### 1.3 变长即失败
 
@@ -311,9 +306,12 @@
 
 ---
 
-## 8. Section 引入段的写法
+## 8. 承接与过渡：段落之间怎么接
 
-### 8.1 三条禁令
+> 本节是"章节之间、段落之间怎么衔接"的**唯一出处**。
+> 相关规则曾分散在 §14.3（每节开头）和 §14.16（过渡句去模板化），现已合并到这里，那两处只留指路。
+
+### 8.1 三条禁令（来自逐句改稿）
 
 | 禁令 | 原文 |
 |---|---|
@@ -323,11 +321,125 @@
 
 ### 8.2 必须有"承上启下"
 
+> "**每一个 SECTION 开头段要有引入，承接上一节引出这一节，且不要有公式或者符号**"
+
 > "思路是对的，但是作为 Section 的引入段**说的有点少，没有承上启下**"
 
-### 8.3 认可的范式
+三件必须：
 
-> `To incorporate the outer safety and inner task requirements into the control design, we combine their penalties with the containment position and velocity errors and the consensus penalty. These quantities form the state cost of a local robust optimal game…`
+1. 承接上一节（这一节接着什么）
+2. 引出这一节（这一节干什么）
+3. **不含公式、不含符号**
+
+### 8.3 只写在一级大节之间
+
+**承上启下的过渡段只置于 `\section`（一级大节）开头。**
+
+**`\subsection`（二三级子节）开头原则上不写过渡套话**，直接切入本小节的建模或定义。
+
+判据：子节是"同一模块内部的分工"，读者已经在同一节里，不需要重新指路。**在子节再写一遍"上一小节说了什么、这一小节要说什么"，是把大节过渡的形式复制到了不需要它的层级。**
+
+### 8.4 四类句子
+
+"承接上一节、引出这一节"落到句子上，是四类句子的组合。篇幅 3–4 句、一段。
+
+| 句类 | 作用 | 典型开头 |
+|---|---|---|
+| **① 缺口句** | 上一节的结果为什么不够用 / 本节要解决的障碍是什么 | *The coupled HJI equation is generally difficult to solve analytically.* |
+| **② 动作句** | 本节要造什么 | *We use an ESN … to approximate the local costate.* / *This section constructs the contracted inner hull …* |
+| **③ 说明句** | 造出来的东西代表什么、解决什么 | *The resulting state cost represents both …* |
+| **④ 去向句** | 这个产物交给下一节干什么 | *… are then used in the robust HJI design.* |
+
+#### 8.4.1 四个真实样本
+
+**最短也最标准的（3 句，②③④齐备）**
+
+> This section constructs the contracted inner hull around the mission center and its local counterparts around the center estimates. ← ②
+> Residuals measure violations of the outer safety and inner task requirements. ← ③
+> Smooth upper approximations of these residuals are then used in the robust HJI design. ← ④
+
+**四句全齐的**
+
+> We incorporate the outer safety and inner task requirements into a local robust optimal game by combining their penalties with … ← ②
+> The resulting state cost represents both the motion relative to the leader references and violations of the nested hull requirements. ← ③
+> An augmented model describes how these quantities evolve under control inputs and disturbances, including … ← ③′
+> Each follower's HJI equation is then derived with the neighbors' policies treated as fixed … ← ④
+
+**① 起手的**
+
+> The coupled HJI equation (69) is generally difficult to solve analytically. ← ①
+> We use an ESN with fixed reservoir weights to approximate the local costate, represented here by … ← ②
+> CL supplies stored Hamiltonian data for adapting the output weights. ← ③
+
+**① 压进 ② 从句的**
+
+> **To construct** the inner task region **when only pinned followers receive** mission center information, we design a directed consensus protocol that enables … ← ①+②
+> The estimation uses a follower graph separate from the containment graph, with velocity feedforward accounting for … ← ③
+> The resulting estimates are used to construct the local inner hulls, **while** the estimation error bound relates these hulls to the task region … ← ④
+
+### 8.5 六条可执行规则
+
+**① 顺序固定：缺口 → 动作 → 说明 → 去向**
+
+允许把 ① 压成 ② 的从句（*To construct X when only Y …*），但 **④ 不许省**。④ 是承上启下的实质：没有它，读者不知道这一节的产物有什么用、下一节为什么需要它。
+
+**② 每句只推进一件事，主语要具体**
+
+- 用 `We` / `This section` / `The resulting X` / `Residuals` 这类实主语
+- **禁用** `The preceding section` / `In this section, we will discuss` / `It is worth noting`
+- 一句里塞两个动作 → 拆开
+
+**③ 开头段不许出现编号公式和未定义的符号**
+
+（*introduced in (20)* 这类最小前向引用可以例外，但不建议学。）
+
+**④ 句数 3–4 句，一段**
+
+超过 4 句 → 要么该拆小节，要么在提前写本节正文。**开头段是地图，不是正文。**
+
+**⑤ 缺口句可选，去向句必需**
+
+- 上一节自然衔接、本节无额外障碍 → 直接从 ② 起手
+- 有实质障碍（方程解不出、信息不全、需要新模型）→ 必须先说，否则 ② 读起来像凭空插入
+
+**⑥ 名词必须跨节一致**
+
+开头段用到的术语，必须是前一节定义过的原词。**这是检验术语统一的第一道关口**——这里冒出个新说法，后面必然两套词并存。
+
+### 8.6 去模板化：按各节性质变换切入方式
+
+**严禁全篇套用同一模板句式**，尤其禁：
+
+> *Having established …, this section first … and then …*
+
+这种句子第一次出现还算得体，第三次出现就是"作者在填表"。
+
+| 节的性质 | 从哪儿切入 |
+|---|---|
+| 设计节 | **任务需求**或**核心矛盾** |
+| 分析节 | **前节的产物**或**技术难点** |
+| 稳定性节 | 可以**一句简明直入** |
+| 仿真节 | **具体物理应用场景** |
+
+### 8.7 零新符号、零新公式
+
+**过渡句里只能通过 `\ref` 或 `\eqref` 向前回引已出现的章节与公式，不得引入任何新符号或新公式。**
+
+这条是硬约束，与 8.5 ③ 一致：过渡段的职责是**指路**，不是**开工**。开工的活儿留给下一段。
+
+### 8.8 认可的范式
+
+> `To incorporate the outer safety and inner task requirements into the control design, we combine their penalties with the containment position and velocity errors and the center consensus penalty. These quantities form the state cost of a local robust optimal game…`
+
+### 8.9 验收：逐句过一遍
+
+对每个大节的第一段：
+
+1. 每一句属于四类中的哪一类？**归不进去就删**
+2. 缺口句在不在？不在的话，本节动作真不需要动机吗
+3. **去向句在不在？它点名的下一节，真的会用到这个产物吗**
+4. 有没有出现正文后面才定义的符号
+5. 名词是否与前一节完全一致
 
 ---
 
@@ -529,93 +641,8 @@ III. 方法层建模
 
 ### 14.3 每个 Section 开头必须有承接引入段
 
-> "**每一个 SECTION 开头段要有引入，承接上一节引出这一节，且不要有公式或者符号**"
-
-三件必须：
-1. 承接上一节（这一节接着什么）
-2. 引出这一节（这一节干什么）
-3. **不含公式、不含符号**
-
-"承接上一节、引出这一节"落到句子上，是**四类句子**的组合。下面是从两篇已定稿论文的四个主节开头拆出来的（篇幅 3–4 句、一段）。
-
-#### 14.3.1 四类句子
-
-| 句类 | 作用 | 典型开头 |
-|---|---|---|
-| **① 缺口句** | 上一节的结果为什么不够用 / 本节要解决的障碍是什么 | *The coupled HJI equation is generally difficult to solve analytically.* |
-| **② 动作句** | 本节要造什么 | *We use an ESN … to approximate the local costate.* / *This section constructs the contracted inner hull …* |
-| **③ 说明句** | 造出来的东西代表什么、解决什么 | *The resulting state cost represents both …* |
-| **④ 去向句** | 这个产物交给下一节干什么 | *… are then used in the robust HJI design.* |
-
-#### 14.3.2 四个真实样本
-
-**最短也最标准的（3 句，②③④齐备）**
-
-> This section constructs the contracted inner hull around the mission center and its local counterparts around the center estimates. ← ②
-> Residuals measure violations of the outer safety and inner task requirements. ← ③
-> Smooth upper approximations of these residuals are then used in the robust HJI design. ← ④
-
-**四句全齐的**
-
-> We incorporate the outer safety and inner task requirements into a local robust optimal game by combining their penalties with … ← ②
-> The resulting state cost represents both the motion relative to the leader references and violations of the nested hull requirements. ← ③
-> An augmented model describes how these quantities evolve under control inputs and disturbances, including … ← ③′
-> Each follower's HJI equation is then derived with the neighbors' policies treated as fixed … ← ④
-
-**① 起手的**
-
-> The coupled HJI equation (69) is generally difficult to solve analytically. ← ①
-> We use an ESN with fixed reservoir weights to approximate the local costate, represented here by … ← ②
-> CL supplies stored Hamiltonian data for adapting the output weights. ← ③
-
-**① 压进 ② 从句的**
-
-> **To construct** the inner task region **when only pinned followers receive** mission center information, we design a directed consensus protocol that enables … ← ①+②
-> The estimation uses a follower graph separate from the containment graph, with velocity feedforward accounting for … ← ③
-> The resulting estimates are used to construct the local inner hulls, **while** the estimation error bound relates these hulls to the task region … ← ④
-
-#### 14.3.3 六条可执行规则
-
-**① 顺序固定：缺口 → 动作 → 说明 → 去向**
-
-允许把 ① 压成 ② 的从句（*To construct X when only Y …*），但 **④ 不许省**。④ 是承上启下的实质：没有它，读者不知道这一节的产物有什么用、下一节为什么需要它。
-
-**② 每句只推进一件事，主语要具体**
-
-- 用 `We` / `This section` / `The resulting X` / `Residuals` 这类实主语
-- **禁用** `The preceding section` / `In this section, we will discuss` / `It is worth noting`
-- 一句里塞两个动作 → 拆开
-
-**③ 开头段不许出现编号公式和未定义的符号**
-
-（*introduced in (20)* 这类最小前向引用可以例外，但不建议学。）
-
-**④ 句数 3–4 句，一段**
-
-超过 4 句 → 要么该拆小节，要么在提前写本节正文。**开头段是地图，不是正文。**
-
-**⑤ 缺口句可选，去向句必需**
-
-- 上一节自然衔接、本节无额外障碍 → 直接从 ② 起手
-- 有实质障碍（方程解不出、信息不全、需要新模型）→ 必须先说，否则 ② 读起来像凭空插入
-
-**⑥ 名词必须跨节一致**
-
-开头段用到的术语，必须是前一节定义过的原词。**这是检验术语统一的第一道关口**——这里冒出个新说法，后面必然两套词并存。
-
-**⑦ 不许套同一个模板，且零新符号**
-
-全篇不能反复用同一句式（尤其 `Having established …, this section first … and then …`）。各节按自己的任务变换切入方式，且过渡句只能 `\ref` / `\eqref` 回引已出现的东西，**不得引入新符号或新公式**。细则见 14.16。
-
-#### 14.3.4 验收：逐句过一遍
-
-对每个大节的第一段：
-
-1. 每一句属于四类中的哪一类？**归不进去就删**
-2. 缺口句在不在？不在的话，本节动作真不需要动机吗
-3. **去向句在不在？它点名的下一节，真的会用到这个产物吗**
-4. 有没有出现正文后面才定义的符号
-5. 名词是否与前一节完全一致
+> 已合并到 **§8 承接与过渡**。需求是：每节开头承接上一节、引出本节、不含公式与符号；
+> 四类句子、六条规则、验收清单见 §8.4–§8.9。
 
 
 ### 14.4 结构问题优先用"移动"解决，不用"重写"解决
@@ -1002,38 +1029,9 @@ Problem Formulation **严格聚焦物理场景与任务执行现象**：谁发�
 
 ### 14.16 章节过渡句去模板化
 
-#### 14.16.0 只写在一级大节之间
+> 已合并到 **§8 承接与过渡**（禁令、四类句子、六条规则、去模板化、零新符号都在那里）。
+> 这里只留一句定位：**过渡只写在 `\section` 级，`\subsection` 直接切入内容。**
 
-**承上启下的过渡段只置于 `\section`（一级大节）开头**，用来交代前后模块的逻辑衔接。
-
-**`\subsection`（二三级子节）开头原则上不写过渡套话**，直接切入本小节的建模或定义。
-
-判据：子节是"同一模块内部的分工"，读者已经在同一节里，不需要重新指路。**在子节再写一遍"上一小节说了什么、这一小节要说什么"，是把大节过渡的形式复制到了不需要它的层级。**
-
-#### 14.16.1 必须过渡，但不许同一个模板
-
-相邻章节之间**必须有承上启下的自然过渡**（见 14.3）。
-
-但**严禁全篇套用同一模板句式**，尤其禁：
-
-> *Having established …, this section first … and then …*
-
-这种句子第一次出现还算得体，第三次出现就是"作者在填表"。
-
-#### 14.16.2 按各节实际任务变换切入方式
-
-| 节的性质 | 从哪儿切入 |
-|---|---|
-| 设计节 | **任务需求**或**核心矛盾** |
-| 分析节 | **前节的产物**或**技术难点** |
-| 稳定性节 | 可以**一句简明直入** |
-| 仿真节 | **具体物理应用场景** |
-
-#### 14.16.3 零新符号、零新公式
-
-**章节过渡句里只能通过 `\ref` 或 `\eqref` 向前回引已出现的章节与公式，不得引入任何新符号或新公式。**
-
-这条是硬约束，与 14.3.3 ③ 一致：过渡段的职责是**指路**，不是**开工**。开工的活儿留给下一段。
 
 ### 14.17 正文只留"进入论证"的东西
 
