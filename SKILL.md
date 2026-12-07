@@ -117,7 +117,7 @@ skills_installed: [<已装的库名>]
 |---|---|---|
 | **0 入门** | `我没写过论文` / `从哪开始` / `第一篇论文` | `references/00-getting-started.md` |
 | **1 选题** | `选题` / `找方向` / `定题` / `有没有撞题` | `references/09-topic-selection.md` |
-| **2 写作** | `写初稿` / `写摘要` / `写引言` / `写贡献` / `帮我写这一节` | `references/01-paper-structure.md` + `/02-language.md` |
+| **2 写作** | `写初稿` / `写摘要` / `写引言` / `写贡献` / `帮我写这一节` | `references/01-paper-structure.md` + `/02-language.md`；写摘要/引言/贡献段时必加 `/11-abstract-intro-boilerplate.md` |
 | **3 改稿** | `改一下` / `润色` / `这段怎么改` / `看看有没有问题` | `references/02-language.md`（涉数学加 `/03-math-rigor.md`） |
 | **4 数学审查** | `审一下数学` / `严谨性` / `证明对不对` / `符号检查` | `references/03-math-rigor.md` |
 | **5 仿真** | `跑仿真` / `写仿真代码` / `实验怎么设计` | `references/06-simulation.md` |

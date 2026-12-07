@@ -335,11 +335,12 @@ control-paper-forge/
 │   ├── 07-workflow-and-review.md 先计划后动手 / 授权范围 / 审稿分类 / 投稿选刊
 │   ├── 08-multi-agent-and-thesis.md 派活模板 / 收敛机制 / 三角验证 / 学位论文
 │   ├── 09-topic-selection.md    11 阶段选题工作流 + 8 个变量化 prompt
-│   └── 10-agents-template.md    可直接复制的 AGENTS.md 模板
+│   ├── 10-agents-template.md    可直接复制的 AGENTS.md 模板
+│   └── 11-abstract-intro-boilerplate.md  摘要/引言的填空模板（七句定式 + 五段骨架 + 贡献段两种定式）
 └── scripts/                    维护者用（发版），使用者不用管
 ```
 
-**约 31 万字，全部带原话引证。**
+**约 42 万字符，全部带原话引证或实测指标。**
 
 ## ✅ 适用与不适用
 

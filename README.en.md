@@ -335,11 +335,12 @@ control-paper-forge/
 │   ├── 07-workflow-and-review.md Plan first / authorization scope / review triage / venue selection
 │   ├── 08-multi-agent-and-thesis.md Brief template / convergence / triangulation / thesis differences
 │   ├── 09-topic-selection.md    The 11-stage topic workflow + 8 parameterized prompts
-│   └── 10-agents-template.md    A copy-paste AGENTS.md template
+│   ├── 10-agents-template.md    A copy-paste AGENTS.md template
+│   └── 11-abstract-intro-boilerplate.md  Fill-in-the-blank templates for abstract and introduction (seven-sentence pattern, five-paragraph skeleton, two contribution formats)
 └── scripts/                    Maintainer-only (release tooling); users can ignore it
 ```
 
-**About 310,000 characters, every rule carrying its original quotation.**
+**About 420,000 characters, every rule carrying its original quotation or measured metric.**
 
 ---
 
