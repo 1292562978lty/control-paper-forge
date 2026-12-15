@@ -364,3 +364,9 @@ control-paper-forge/
 [MIT](LICENSE) © 2026 Ysu_LieBling
 
 随便用、随便改、随便商用，注明出处即可。
+
+---
+
+## ☁️ 赞助
+
+**Sponsored by 晚照云 ☁️** — https://r0004.join.wanzhao.top
