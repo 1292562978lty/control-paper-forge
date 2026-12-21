@@ -172,6 +172,8 @@
 | `reviews the adjacent literature`（而 Related Work 实际被注释掉） | 说了没做 | — |
 | `H-infinity` | 记号错 → `H∞` | — |
 
+> 带「防御性措辞」语境的三条（`not cosmetic` / `does not claim` / `is not the mechanism`），完整判断与压法见 **`13-innovation-expression.md` §7 防御性写作**。
+
 ### 6.1 自造复合节标题的否决规律
 
 | 原标题形态 | 改为 |
@@ -249,23 +251,9 @@
 
 ## 9. 不要主动自曝其短
 
-### 9.1 两条原则
-
-> "**人家还没人问，对吧？咱们自己先说我们这个条件是保守的。**"
-
-> "那你用就用就行了，**你不要写了**。自己还没人问，你就自己先写了。"
-
-### 9.2 非说不可时的软化词
-
-**conservative to some extent**——"就是某种程度上是保守的，或者稍微有一点儿保守。"
-
-### 9.3 但有两个例外（必须主动披露）
-
-1. **工程妥协要写成合规论证**
-   > "因为它实际需要的是连续的，但仿真里有个最小采样间隔，所以我们为了近似连续获取的效果选了某个值。**如果再选大了，效果变得很差或者不稳定，所以我们就选了这个数。**"
-
-2. **论文里必须如实声明限制**
-   > 没做实物实验，就要主动声明"纯数值仿真 + 补充分析"，不写 real-world / hardware / experimental validation / flight test。
+> 已并入 **`13-innovation-expression.md` §7 防御性写作**（唯一出处：症状清单、三条改写法、两类例外、GPT / DeepSeek 的差异、自查 grep）。
+>
+> 一句话：**没人问的先别说；必须说的按合规论证写。**
 
 ---
 
@@ -364,6 +352,8 @@
 > "`The paper does not consider changing agent-service observation links.` **这句去掉不说**"
 
 判据：**没人问的事不要主动道歉。** 只有"审稿人一定会问"的边界才需要写，而且写成正面限定（"under the assumption that …"），不写成负声明。
+
+（这是 `13-innovation-expression.md` §7 防御性写作的一个例子。）
 
 ### 12.5.4 不许写"我们简化了括号所以不写参数"这类废话
 

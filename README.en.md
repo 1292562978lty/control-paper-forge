@@ -97,6 +97,8 @@ The full chain, from **absolute beginner** to **submission**:
 | 📏 **Typesetting** | Measured font-size relations / over-wide equations / table skeleton / thousands separators / four-item compile acceptance |
 | 📮 **Submission** | Collision checks / where the contribution boundary is / reweighting when changing venues |
 | ⚡ **Review** | Four criteria for spotting an out-of-field reviewer / three-tier triage / the deferral-decision system |
+| 🔍 **Self-review** | Seven reviewer hats / ten cross-domain checklists / 20 counterexample seeds / replacement tests for novelty / P0–P3 output / guards against over-nitpicking |
+| ✨ **Polishing** | Contribution Map / restating the throughline section by section / local readability / four classes of limitations / defensive-writing removal (the default GPT/DeepSeek tic) |
 
 ---
 
@@ -185,6 +187,7 @@ Later activations read the progress file instead of asking again.
 | 📮 Venue | `which journal` / `pick a venue` |
 | 🤖 Multi-agent | `spin up subagents` / `parallel` / `divide the work` |
 | 🎓 Thesis | `thesis` / `dissertation` / `defense` |
+| 🔍 Self-review | `self-review` / `review my own draft` / `any fatal flaws` / `cross-domain` / `counterexample` / `does the novelty hold` / `explain this paper` |
 
 **Things that make it do nothing:** "look at this" (read only), "what do you think" (judgment only), "that's enough for now" (stop).
 
@@ -231,6 +234,10 @@ Once you say the trigger phrase, it starts roughly like this — **straight to t
 
 **🎓 Thesis**
 > Chinese or English? How many chapters? What's the relation to already-published work (spliced / extended / new)?
+
+**🔍 Self-review**
+> Let me read the whole thing first and build the overall picture — then nitpick, not line by line.
+> Which angle do you want to start from: full self-review / cross-domain challenge / counterexample stress test / replacement tests for novelty / walk me through the paper?
 
 ---
 
@@ -336,11 +343,13 @@ control-paper-forge/
 │   ├── 08-multi-agent-and-thesis.md Brief template / convergence / triangulation / thesis differences
 │   ├── 09-topic-selection.md    The 11-stage topic workflow + 8 parameterized prompts
 │   ├── 10-agents-template.md    A copy-paste AGENTS.md template
-│   └── 11-abstract-intro-boilerplate.md  Fill-in-the-blank templates for abstract and introduction (seven-sentence pattern, five-paragraph skeleton, two contribution formats)
+│   ├── 11-abstract-intro-boilerplate.md  Fill-in-the-blank templates for abstract and introduction (seven-sentence pattern, five-paragraph skeleton, two contribution formats)
+│   ├── 12-self-review.md        Self-review: turn a reviewer's eye on your own draft (cross-domain / counterexamples / replacement tests / P0–P3)
+│   └── 13-innovation-expression.md  Polishing: innovation expression / boundaries / defensive writing
 └── scripts/                    Maintainer-only (release tooling); users can ignore it
 ```
 
-**About 420,000 characters, every rule carrying its original quotation or measured metric. Each rule lives in exactly one place; other spots cross-reference it.**
+**About 470,000 characters, every rule carrying its original quotation or measured metric. Each rule lives in exactly one place; other spots cross-reference it.**
 
 ---
 

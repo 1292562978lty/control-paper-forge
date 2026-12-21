@@ -1,6 +1,6 @@
 ---
 name: control-paper-forge
-description: Write, revise, and review control-engineering papers against a fixed author-specific standard. First activation runs a short setup; afterwards only the section matching the user's trigger phrase is loaded, never chained automatically. Triggers: write a paper, revise, review, topic selection, typesetting, figures, reviewer response, submission, thesis.
+description: Write, revise, and review control-engineering papers against a fixed author-specific standard. First activation runs a short setup; afterwards only the section matching the user's trigger phrase is loaded, never chained automatically. Triggers: write a paper, revise, review, topic selection, typesetting, figures, reviewer response, submission, thesis, self-review, cross-domain challenge, novelty assessment, explain the paper.
 ---
 
 # Control Paper Forge
@@ -121,7 +121,7 @@ skills_installed: [<已装的库名>]
 | **0 入门** | `我没写过论文` / `从哪开始` / `第一篇论文` | `references/00-getting-started.md` |
 | **1 选题** | `选题` / `找方向` / `定题` / `有没有撞题` | `references/09-topic-selection.md` |
 | **2 写作** | `写初稿` / `写摘要` / `写引言` / `写贡献` / `帮我写这一节` | `references/01-paper-structure.md` + `/02-language.md`；写摘要/引言/贡献段时必加 `/11-abstract-intro-boilerplate.md` |
-| **3 改稿** | `改一下` / `润色` / `这段怎么改` / `看看有没有问题` | `references/02-language.md`（涉数学加 `/03-math-rigor.md`） |
+| **3 改稿** | `改一下` / `润色` / `这段怎么改` / `看看有没有问题` | `references/02-language.md`（涉数学加 `/03-math-rigor.md`；润色 / 强化创新表达 / 抗误读时加 `/13-innovation-expression.md`） |
 | **4 数学审查** | `审一下数学` / `严谨性` / `证明对不对` / `符号检查` | `references/03-math-rigor.md` |
 | **5 仿真** | `跑仿真` / `写仿真代码` / `实验怎么设计` | `references/06-simulation.md` |
 | **6 出图** | `画图` / `出图` / `图不好看` / `配色` | `references/05-figures.md` |
@@ -131,6 +131,7 @@ skills_installed: [<已装的库名>]
 | **10 多 agent** | `开子 agent` / `并行搞` / `分工` | `references/08-multi-agent-and-thesis.md` |
 | **11 学位论文** | `毕业论文` / `学位论文` / `答辩` | `references/08-multi-agent-and-thesis.md` §14–17 |
 | **12 工程总则** | `总则` / `规范` / `写个 AGENTS.md` | `references/10-agents-template.md` |
+| **13 自审** | `自审` / `自己审一下` / `有没有硬伤` / `跨领域` / `打反例` / `创新点站得住吗` / `讲一下这篇` | `references/12-self-review.md` |
 
 ## 反唤醒（明确不要做的事）
 
@@ -231,6 +232,13 @@ skills_installed: [<已装的库名>]
 
 > 哪个工程目录？我先看现状（目录结构、已有 AGENTS.md），再给模板。
 > 总则里的措辞一律"不得/禁止/必须"，不写"建议""尽量"。
+
+## 环节 13 · 自审
+
+> 先让我把整篇读完、建完整体认知，再挑毛病——不逐句挑错。
+> 想从哪个角度开始：全篇自审（P0/P1 硬伤） / 跨领域拷问 / 反例压力测试 / 创新性替代测试 / 把论文讲给你听？
+
+**只读，不改文件。产出是给你自己理清思路用的，不是审稿信。**
 
 ---
 
