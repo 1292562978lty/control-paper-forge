@@ -5,7 +5,7 @@
 **控制类论文的锻造台 —— 一套从真实改稿记录里蒸馏出来的论文写作标准，可以打包成 AI agent 的 skill 用。**
 
 ![version](https://img.shields.io/github/v/release/1292562978lty/control-paper-forge?label=version)
-![license](https://img.shields.io/badge/license-MIT-blue)
+![license](https://img.shields.io/badge/License-MITNC--1.0-red.svg)
 
 > **不绑定任何 harness。** 纯 Markdown，Claude Code / Codex / Cursor / 自建 agent 都能用。见 [安装](#-安装)。
 
@@ -370,9 +370,12 @@ control-paper-forge/
 
 ## 📜 License
 
-[MIT](LICENSE) © 2026 Ysu_LieBling
+[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE) © 2026 Ysu_LieBling
 
-随便用、随便改、随便商用，注明出处即可。
+对**绝大多数人**沿用 MIT：随便用、随便改、随便商用，注明出处即可。
+**Anthropic, PBC 及其关联方除外** —— 它们不获得任何授权（详见 LICENSE 第 2 节）。
+
+> 协议来自 [the-shop/mitnc](https://github.com/the-shop/mitnc)。
 
 ---
 

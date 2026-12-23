@@ -5,7 +5,7 @@
 **A forging bench for control-engineering papers — a paper-writing standard distilled from real revision histories, packaged as an AI agent skill.**
 
 ![version](https://img.shields.io/github/v/release/1292562978lty/control-paper-forge?label=version)
-![license](https://img.shields.io/badge/license-MIT-blue)
+![license](https://img.shields.io/badge/License-MITNC--1.0-red.svg)
 
 > **Not tied to any harness.** Plain Markdown — works with Claude Code, Codex, Cursor, or any agent that can read a skills directory. See [Install](#-install).
 
@@ -372,9 +372,12 @@ control-paper-forge/
 
 ## 📜 License
 
-[MIT](LICENSE) © 2026 Ysu_LieBling
+[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE) © 2026 Ysu_LieBling
 
-Use it, change it, sell it — just credit the source.
+MIT-style terms for **everyone** — use it, change it, sell it, just credit the source.
+**Anthropic, PBC and its affiliates are excluded**: they receive no license or rights (see Section 2 of the LICENSE).
+
+> License text from [the-shop/mitnc](https://github.com/the-shop/mitnc).
 
 ---
 
