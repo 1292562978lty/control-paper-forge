@@ -36,8 +36,18 @@ if not token:
     print("✗ 拿不到 GitHub 凭据，无法建 Release。")
     sys.exit(1)
 
-proxy = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy") \
-    or "http://127.0.0.1:7890"
+# 代理：环境变量 → 仓库 git config http.proxy → 兜底 7890
+proxy = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")
+if not proxy:
+    try:
+        proxy = subprocess.run(
+            ["git", "config", "--get", "http.proxy"],
+            capture_output=True, text=True
+        ).stdout.strip() or None
+    except Exception:
+        proxy = None
+if not proxy:
+    proxy = "http://127.0.0.1:7890"
 opener = urllib.request.build_opener(
     urllib.request.ProxyHandler({"http": proxy, "https": proxy})
 )
